@@ -14,14 +14,11 @@ If something was barely started and then abandoned, it gets reset to unwatched.
 
 ## Features
 
-* **Automatic watch completion** - Mark items as watched when playback passes a configurable percentage (default: 98%)
-* **Abandoned item cleanup** - Reset items to unwatched if only a small portion was watched (default: ≤10%) and enough time has passed (default: 7 days)
-* **Dry-run mode** - Test your configuration without making changes; the scheduled task shows "[DRY RUN]" in the dashboard
-* **Scheduled background task** - Runs automatically at 3 AM daily (configurable)
-* **Full dashboard configuration** - Configure all settings via the Jellyfin admin dashboard with real-time validation
-* **Per-user operation** - Works independently for each user and respects existing watch history
-* **Media type filtering** - Choose to process Movies, Episodes, or both
-* **Info-level logging** - Logs all status changes with user, item, and completion percentage details
+* Mark items as watched when playback passes a configurable percentage
+* Reset items to unwatched if only a small portion was watched and enough time has passed
+* Runs automatically as a scheduled background task
+* Fully configurable via the Jellyfin admin dashboard
+* Works per user and respects existing watch history
 
 ## Installation
 
