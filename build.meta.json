@@ -1,0 +1,12 @@
+{
+  "guid": "a7d8f5c3-2e1b-4a9c-8d3f-6b5e4a2c1d9e",
+  "name": "LastFrame",
+  "description": "Automatically manages watch status by marking items as watched when playback passes a threshold and resetting abandoned items to unwatched.",
+  "overview": "LastFrame is a Jellyfin plugin that automatically manages watch progress. It marks items as watched when playback exceeds a configurable completion threshold (default 98%) and resets items to unwatched if they were barely watched and abandoned for a specified time period. The plugin runs as a scheduled background task and operates on a per-user basis without modifying media files.",
+  "owner": "jellyfin",
+  "category": "General",
+  "version": "1.0.0.0",
+  "changelog": "Initial release",
+  "targetAbi": "10.11.0.0",
+  "timestamp": "2026-01-18T00:00:00Z"
+}
