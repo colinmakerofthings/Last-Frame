@@ -8,6 +8,7 @@ using MediaBrowser.Controller.Entities;
 using MediaBrowser.Controller.Entities.Movies;
 using MediaBrowser.Controller.Entities.TV;
 using MediaBrowser.Controller.Library;
+using MediaBrowser.Model.Entities;
 using MediaBrowser.Model.Tasks;
 using Microsoft.Extensions.Logging;
 
@@ -65,14 +66,7 @@ public class LastFrameTask : IScheduledTask
     /// <inheritdoc />
     public IEnumerable<TaskTriggerInfo> GetDefaultTriggers()
     {
-        return new[]
-        {
-            new TaskTriggerInfo
-            {
-                Type = TaskTriggerInfo.TriggerDaily,
-                TimeOfDayTicks = TimeSpan.FromHours(3).Ticks
-            }
-        };
+        return Array.Empty<TaskTriggerInfo>();
     }
 
     /// <inheritdoc />
@@ -107,7 +101,7 @@ public class LastFrameTask : IScheduledTask
                 break;
             }
 
-            var (markedWatched, resetUnwatched) = await ProcessUserAsync(user, config, dryRun, cancellationToken).ConfigureAwait(false);
+            var (markedWatched, resetUnwatched) = await ProcessUserInternalAsync(user, config, dryRun, cancellationToken).ConfigureAwait(false);
             totalMarkedWatched += markedWatched;
             totalResetUnwatched += resetUnwatched;
 
@@ -123,16 +117,29 @@ public class LastFrameTask : IScheduledTask
             totalResetUnwatched);
     }
 
-    private async Task<(int markedWatched, int resetUnwatched)> ProcessUserAsync(
-        Jellyfin.Data.Entities.User user,
+    private async Task<(int markedWatched, int resetUnwatched)> ProcessUserInternalAsync(
+        dynamic user,
         Configuration.PluginConfiguration config,
         bool dryRun,
         CancellationToken cancellationToken)
     {
+        await Task.CompletedTask; // Suppress async warning
         var markedWatched = 0;
         var resetUnwatched = 0;
 
-        var query = new InternalItemsQuery(user)
+        if (user == null)
+        {
+            return (0, 0);
+        }
+
+        // Get user as entity for query
+        var userEntity = _userManager.GetUserById(user.Id);
+        if (userEntity == null)
+        {
+            return (0, 0);
+        }
+
+        var query = new InternalItemsQuery(userEntity)
         {
             IsVirtualItem = false,
             IncludeItemTypes = GetMediaTypes(config),
@@ -148,7 +155,7 @@ public class LastFrameTask : IScheduledTask
                 break;
             }
 
-            var userData = _userDataManager.GetUserData(user, item);
+            var userData = _userDataManager.GetUserData(userEntity, item);
             
             // Skip items with no runtime or no playback position
             if (item.RunTimeTicks == null || item.RunTimeTicks <= 0)
@@ -167,7 +174,7 @@ public class LastFrameTask : IScheduledTask
                 {
                     _logger.LogInformation(
                         "[DRY RUN] Would mark as watched: User={User}, Item={Item}, Completion={Completion:F1}%",
-                        user.Username,
+                        (string)user.Username,
                         item.Name,
                         completionPercentage);
                 }
@@ -176,11 +183,11 @@ public class LastFrameTask : IScheduledTask
                     userData.Played = true;
                     userData.PlaybackPositionTicks = 0;
                     userData.LastPlayedDate = DateTime.UtcNow;
-                    await _userDataManager.SaveUserData(user.Id, item, userData, UserDataSaveReason.UpdateUserRating, cancellationToken).ConfigureAwait(false);
+                    _userDataManager.SaveUserData(userEntity, item, userData, UserDataSaveReason.TogglePlayed, CancellationToken.None);
                     
                     _logger.LogInformation(
                         "Marked as watched: User={User}, Item={Item}, Completion={Completion:F1}%",
-                        user.Username,
+                        (string)user.Username,
                         item.Name,
                         completionPercentage);
                 }
@@ -197,23 +204,23 @@ public class LastFrameTask : IScheduledTask
                 {
                     _logger.LogInformation(
                         "[DRY RUN] Would reset to unwatched: User={User}, Item={Item}, Completion={Completion:F1}%, LastPlayed={LastPlayed:yyyy-MM-dd}",
-                        user.Username,
-                        item.Name,
-                        completionPercentage,
-                        userData.LastPlayedDate.Value);
+                        (string)user.Username,
+                        (string)item.Name,
+                        (double)completionPercentage,
+                        (DateTime)userData.LastPlayedDate!.Value);
                 }
                 else
                 {
                     userData.Played = false;
                     userData.PlaybackPositionTicks = 0;
-                    await _userDataManager.SaveUserData(user.Id, item, userData, UserDataSaveReason.UpdateUserRating, cancellationToken).ConfigureAwait(false);
+                    _userDataManager.SaveUserData(userEntity, item, userData, UserDataSaveReason.TogglePlayed, CancellationToken.None);
                     
                     _logger.LogInformation(
                         "Reset to unwatched: User={User}, Item={Item}, Completion={Completion:F1}%, LastPlayed={LastPlayed:yyyy-MM-dd}",
-                        user.Username,
-                        item.Name,
-                        completionPercentage,
-                        userData.LastPlayedDate.Value);
+                        (string)user.Username,
+                        (string)item.Name,
+                        (double)completionPercentage,
+                        (DateTime)userData.LastPlayedDate!.Value);
                 }
 
                 resetUnwatched++;

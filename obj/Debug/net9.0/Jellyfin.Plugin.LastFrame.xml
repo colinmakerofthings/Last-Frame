@@ -1,0 +1,116 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Jellyfin.Plugin.LastFrame</name>
+    </assembly>
+    <members>
+        <member name="T:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration">
+            <summary>
+            Plugin configuration for LastFrame.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration"/> class.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.CompletionThreshold">
+            <summary>
+            Gets or sets the completion threshold percentage (0-100).
+            Items with playback position >= this threshold will be marked as watched.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.AbandonmentThreshold">
+            <summary>
+            Gets or sets the abandonment threshold percentage (0-100).
+            Items with playback position at or below this threshold may be reset to unwatched.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.TimeDelayDays">
+            <summary>
+            Gets or sets the time delay in days before resetting abandoned items.
+            Must be at least 1.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.ProcessMovies">
+            <summary>
+            Gets or sets a value indicating whether to process movies.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.ProcessEpisodes">
+            <summary>
+            Gets or sets a value indicating whether to process episodes.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.DryRunMode">
+            <summary>
+            Gets or sets a value indicating whether dry run mode is enabled.
+            When enabled, no changes are made - only logs what would be changed.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.LastFrame.Configuration.PluginConfiguration.IsValid(System.String@)">
+            <summary>
+            Validates the configuration.
+            </summary>
+            <returns>True if configuration is valid, false otherwise.</returns>
+        </member>
+        <member name="T:Jellyfin.Plugin.LastFrame.Plugin">
+            <summary>
+            The main plugin class for LastFrame.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.LastFrame.Plugin.#ctor(MediaBrowser.Common.Configuration.IApplicationPaths,MediaBrowser.Model.Serialization.IXmlSerializer)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Jellyfin.Plugin.LastFrame.Plugin"/> class.
+            </summary>
+            <param name="applicationPaths">Instance of the <see cref="T:MediaBrowser.Common.Configuration.IApplicationPaths"/> interface.</param>
+            <param name="xmlSerializer">Instance of the <see cref="T:MediaBrowser.Model.Serialization.IXmlSerializer"/> interface.</param>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Plugin.Instance">
+            <summary>
+            Gets the current plugin instance.
+            </summary>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Plugin.Name">
+            <inheritdoc />
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.Plugin.Id">
+            <inheritdoc />
+        </member>
+        <member name="M:Jellyfin.Plugin.LastFrame.Plugin.GetPages">
+            <inheritdoc />
+        </member>
+        <member name="T:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask">
+            <summary>
+            Scheduled task to manage watch status based on playback position.
+            </summary>
+        </member>
+        <member name="M:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask.#ctor(MediaBrowser.Controller.Library.IUserManager,MediaBrowser.Controller.Library.ILibraryManager,MediaBrowser.Controller.Library.IUserDataManager,Microsoft.Extensions.Logging.ILogger{Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask"/> class.
+            </summary>
+            <param name="userManager">Instance of the <see cref="T:MediaBrowser.Controller.Library.IUserManager"/> interface.</param>
+            <param name="libraryManager">Instance of the <see cref="T:MediaBrowser.Controller.Library.ILibraryManager"/> interface.</param>
+            <param name="userDataManager">Instance of the <see cref="T:MediaBrowser.Controller.Library.IUserDataManager"/> interface.</param>
+            <param name="logger">Instance of the <see cref="T:Microsoft.Extensions.Logging.ILogger`1"/> interface.</param>
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask.Name">
+            <inheritdoc />
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask.Key">
+            <inheritdoc />
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask.Description">
+            <inheritdoc />
+        </member>
+        <member name="P:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask.Category">
+            <inheritdoc />
+        </member>
+        <member name="M:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask.GetDefaultTriggers">
+            <inheritdoc />
+        </member>
+        <member name="M:Jellyfin.Plugin.LastFrame.ScheduledTasks.LastFrameTask.ExecuteAsync(System.IProgress{System.Double},System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

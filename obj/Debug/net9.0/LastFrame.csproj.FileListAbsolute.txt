@@ -1,0 +1,16 @@
+C:\PersDev\Last-Frame\obj\Debug\net9.0\LastFrame.csproj.AssemblyReference.cache
+C:\PersDev\Last-Frame\obj\Debug\net9.0\LastFrame.GeneratedMSBuildEditorConfig.editorconfig
+C:\PersDev\Last-Frame\obj\Debug\net9.0\LastFrame.AssemblyInfoInputs.cache
+C:\PersDev\Last-Frame\obj\Debug\net9.0\LastFrame.AssemblyInfo.cs
+C:\PersDev\Last-Frame\obj\Debug\net9.0\LastFrame.csproj.CoreCompileInputs.cache
+C:\PersDev\Last-Frame\obj\Debug\net9.0\LastFrame.sourcelink.json
+C:\PersDev\Last-Frame\bin\Debug\net9.0\Configuration\configPage.html
+C:\PersDev\Last-Frame\bin\Debug\net9.0\Jellyfin.Plugin.LastFrame.deps.json
+C:\PersDev\Last-Frame\bin\Debug\net9.0\Jellyfin.Plugin.LastFrame.dll
+C:\PersDev\Last-Frame\bin\Debug\net9.0\Jellyfin.Plugin.LastFrame.pdb
+C:\PersDev\Last-Frame\bin\Debug\net9.0\Jellyfin.Plugin.LastFrame.xml
+C:\PersDev\Last-Frame\obj\Debug\net9.0\Jellyfin.Plugin.LastFrame.dll
+C:\PersDev\Last-Frame\obj\Debug\net9.0\refint\Jellyfin.Plugin.LastFrame.dll
+C:\PersDev\Last-Frame\obj\Debug\net9.0\Jellyfin.Plugin.LastFrame.xml
+C:\PersDev\Last-Frame\obj\Debug\net9.0\Jellyfin.Plugin.LastFrame.pdb
+C:\PersDev\Last-Frame\obj\Debug\net9.0\ref\Jellyfin.Plugin.LastFrame.dll

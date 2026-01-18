@@ -28,13 +28,13 @@ public class PluginConfiguration : BasePluginConfiguration
 
     /// <summary>
     /// Gets or sets the abandonment threshold percentage (0-100).
-    /// Items with playback position <= this threshold may be reset to unwatched.
+    /// Items with playback position at or below this threshold may be reset to unwatched.
     /// </summary>
     public int AbandonmentThreshold { get; set; }
 
     /// <summary>
     /// Gets or sets the time delay in days before resetting abandoned items.
-    /// Must be >= 1.
+    /// Must be at least 1.
     /// </summary>
     public int TimeDelayDays { get; set; }
 
