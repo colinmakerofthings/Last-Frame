@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>LastFrame Configuration</title>
+</head>
+<body>
+    <div id="LastFrameConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="LastFrameConfigForm">
+                    <div class="verticalSection">
+                        <h2 class="sectionTitle">LastFrame Configuration</h2>
+                        <p>Configure automatic watch status management based on playback position.</p>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Thresholds</h3>
+                        
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="completionThreshold">
+                                Completion Threshold (%)
+                            </label>
+                            <input is="emby-input" 
+                                   type="number" 
+                                   id="completionThreshold" 
+                                   name="completionThreshold" 
+                                   min="0" 
+                                   max="100" 
+                                   step="1" 
+                                   class="emby-input" 
+                                   required />
+                            <div class="fieldDescription">
+                                Items with playback position at or above this percentage will be marked as watched. (Default: 98%)
+                            </div>
+                            <div id="completionThresholdError" class="fieldDescription" style="color: #cc0000; display: none;"></div>
+                        </div>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="abandonmentThreshold">
+                                Abandonment Threshold (%)
+                            </label>
+                            <input is="emby-input" 
+                                   type="number" 
+                                   id="abandonmentThreshold" 
+                                   name="abandonmentThreshold" 
+                                   min="0" 
+                                   max="100" 
+                                   step="1" 
+                                   class="emby-input" 
+                                   required />
+                            <div class="fieldDescription">
+                                Items with playback position at or below this percentage may be reset to unwatched after the time delay. (Default: 10%)
+                            </div>
+                            <div id="abandonmentThresholdError" class="fieldDescription" style="color: #cc0000; display: none;"></div>
+                        </div>
+
+                        <div class="inputContainer">
+                            <label class="inputLabel inputLabelUnfocused" for="timeDelayDays">
+                                Time Delay (Days)
+                            </label>
+                            <input is="emby-input" 
+                                   type="number" 
+                                   id="timeDelayDays" 
+                                   name="timeDelayDays" 
+                                   min="1" 
+                                   step="1" 
+                                   class="emby-input" 
+                                   required />
+                            <div class="fieldDescription">
+                                Number of days to wait before resetting abandoned items to unwatched. Must be at least 1 day. (Default: 7 days)
+                            </div>
+                            <div id="timeDelayDaysError" class="fieldDescription" style="color: #cc0000; display: none;"></div>
+                        </div>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Media Types</h3>
+                        
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label>
+                                <input is="emby-checkbox" 
+                                       type="checkbox" 
+                                       id="processMovies" 
+                                       name="processMovies" />
+                                <span>Process Movies</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">
+                                Enable automatic watch status management for movies.
+                            </div>
+                        </div>
+
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label>
+                                <input is="emby-checkbox" 
+                                       type="checkbox" 
+                                       id="processEpisodes" 
+                                       name="processEpisodes" />
+                                <span>Process Episodes</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">
+                                Enable automatic watch status management for TV episodes.
+                            </div>
+                        </div>
+                        <div id="mediaTypesError" class="fieldDescription" style="color: #cc0000; display: none;"></div>
+                    </div>
+
+                    <div class="verticalSection">
+                        <h3 class="sectionTitle">Options</h3>
+                        
+                        <div class="checkboxContainer checkboxContainer-withDescription">
+                            <label>
+                                <input is="emby-checkbox" 
+                                       type="checkbox" 
+                                       id="dryRunMode" 
+                                       name="dryRunMode" />
+                                <span>Dry Run Mode</span>
+                            </label>
+                            <div class="fieldDescription checkboxFieldDescription">
+                                When enabled, the plugin will log what changes it would make without actually modifying watch status. Use this to test your configuration. The scheduled task description will show "[DRY RUN]" when active.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var LastFrameConfig = {
+            pluginUniqueId: 'a7d8f5c3-2e1b-4a9c-8d3f-6b5e4a2c1d9e'
+        };
+
+        document.getElementById('LastFrameConfigPage').addEventListener('pageshow', function () {
+            Dashboard.showLoadingMsg();
+
+            ApiClient.getPluginConfiguration(LastFrameConfig.pluginUniqueId).then(function (config) {
+                document.getElementById('completionThreshold').value = config.CompletionThreshold || 98;
+                document.getElementById('abandonmentThreshold').value = config.AbandonmentThreshold || 10;
+                document.getElementById('timeDelayDays').value = config.TimeDelayDays || 7;
+                document.getElementById('processMovies').checked = config.ProcessMovies !== false;
+                document.getElementById('processEpisodes').checked = config.ProcessEpisodes !== false;
+                document.getElementById('dryRunMode').checked = config.DryRunMode === true;
+
+                Dashboard.hideLoadingMsg();
+            });
+        });
+
+        function validateForm() {
+            var isValid = true;
+            var completionThreshold = parseInt(document.getElementById('completionThreshold').value);
+            var abandonmentThreshold = parseInt(document.getElementById('abandonmentThreshold').value);
+            var timeDelayDays = parseInt(document.getElementById('timeDelayDays').value);
+            var processMovies = document.getElementById('processMovies').checked;
+            var processEpisodes = document.getElementById('processEpisodes').checked;
+
+            // Clear previous errors
+            document.getElementById('completionThresholdError').style.display = 'none';
+            document.getElementById('abandonmentThresholdError').style.display = 'none';
+            document.getElementById('timeDelayDaysError').style.display = 'none';
+            document.getElementById('mediaTypesError').style.display = 'none';
+
+            // Validate completion threshold
+            if (isNaN(completionThreshold) || completionThreshold < 0 || completionThreshold > 100) {
+                document.getElementById('completionThresholdError').textContent = 'Completion threshold must be between 0 and 100.';
+                document.getElementById('completionThresholdError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate abandonment threshold
+            if (isNaN(abandonmentThreshold) || abandonmentThreshold < 0 || abandonmentThreshold > 100) {
+                document.getElementById('abandonmentThresholdError').textContent = 'Abandonment threshold must be between 0 and 100.';
+                document.getElementById('abandonmentThresholdError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate thresholds relationship
+            if (!isNaN(completionThreshold) && !isNaN(abandonmentThreshold) && completionThreshold <= abandonmentThreshold) {
+                document.getElementById('completionThresholdError').textContent = 'Completion threshold must be greater than abandonment threshold.';
+                document.getElementById('completionThresholdError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate time delay
+            if (isNaN(timeDelayDays) || timeDelayDays < 1) {
+                document.getElementById('timeDelayDaysError').textContent = 'Time delay must be at least 1 day.';
+                document.getElementById('timeDelayDaysError').style.display = 'block';
+                isValid = false;
+            }
+
+            // Validate media types
+            if (!processMovies && !processEpisodes) {
+                document.getElementById('mediaTypesError').textContent = 'At least one media type (Movies or Episodes) must be enabled.';
+                document.getElementById('mediaTypesError').style.display = 'block';
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        document.getElementById('LastFrameConfigForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                Dashboard.alert('Please correct the validation errors before saving.');
+                return false;
+            }
+
+            Dashboard.showLoadingMsg();
+
+            ApiClient.getPluginConfiguration(LastFrameConfig.pluginUniqueId).then(function (config) {
+                config.CompletionThreshold = parseInt(document.getElementById('completionThreshold').value);
+                config.AbandonmentThreshold = parseInt(document.getElementById('abandonmentThreshold').value);
+                config.TimeDelayDays = parseInt(document.getElementById('timeDelayDays').value);
+                config.ProcessMovies = document.getElementById('processMovies').checked;
+                config.ProcessEpisodes = document.getElementById('processEpisodes').checked;
+                config.DryRunMode = document.getElementById('dryRunMode').checked;
+
+                ApiClient.updatePluginConfiguration(LastFrameConfig.pluginUniqueId, config).then(function (result) {
+                    Dashboard.processPluginConfigurationUpdateResult(result);
+                });
+            });
+
+            return false;
+        });
+
+        // Real-time validation on input change
+        document.getElementById('completionThreshold').addEventListener('input', validateForm);
+        document.getElementById('abandonmentThreshold').addEventListener('input', validateForm);
+        document.getElementById('timeDelayDays').addEventListener('input', validateForm);
+        document.getElementById('processMovies').addEventListener('change', validateForm);
+        document.getElementById('processEpisodes').addEventListener('change', validateForm);
+    </script>
+</body>
+</html>
