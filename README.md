@@ -14,7 +14,7 @@ If something was barely started and then abandoned, it gets reset to unwatched.
 
 ## Features
 
-* Mark items as watched when playback passes a configurable percentage (e.g. 98%)
+* Mark items as watched when playback passes a configurable percentage
 * Reset items to unwatched if only a small portion was watched and enough time has passed
 * Runs automatically as a scheduled background task
 * Fully configurable via the Jellyfin admin dashboard
